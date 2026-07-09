@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Header</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome for Arrows & Mobile Menu Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Owl Carousel 2 CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <div class="logo">
+                <a href="#"><img src="assets/img/logo.png" alt=""></span></a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Menu -->
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <!-- 1. Real Estate & Properties (Dropdown) -->
+                    <li class="nav-item has-dropdown">
+                        <a href="#" class="nav-link">Real Estate & Properties <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Buy Properties</a></li>
+                            <li><a href="#">Rent Properties</a></li>
+                            <li><a href="#">Commercial Projects</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 2. ROI (Single Link) -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">ROI</a>
+                    </li>
+
+                    <!-- 3. Company Profile (Dropdown) -->
+                    <li class="nav-item has-dropdown">
+                        <a href="#" class="nav-link">Company Profile <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">About Our Team</a></li>
+                            <li><a href="#">Our Milestones</a></li>
+                            <li><a href="#">Partners & Investors</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 4. Newsroom (Dropdown) -->
+                    <li class="nav-item has-dropdown">
+                        <a href="#" class="nav-link">Newsroom <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Press Releases</a></li>
+                            <li><a href="#">Market Trends</a></li>
+                            <li><a href="#">Media Kit</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 5. FAQ (Single Link) -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">FAQ</a>
+                    </li>
+
+                    <!-- 6. Contact Us (Single Link) -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link contact-btn">Contact Us</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-slideshow">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');"></div>
+        </div>
+
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-container container">
+            <div class="row w-100 justify-content-center align-items-center">
+                
+                <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0 text-white hero-content">
+                    <h1 class="display-4 fw-bold mb-3">Find Your Dream Home & Smart Investments</h1>
+                    <p class="lead text-light-50">Discover premier residential spaces, commercial projects, and high-ROI opportunities.</p>
+                </div>
+
+                <div class="col-lg-5 col-md-8">
+                    <div class="card search-widget border-0 shadow-lg p-4 bg-white text-dark rounded-4">
+                        <form onsubmit="event.preventDefault();" class="d-flex flex-column gap-3">
+                            
+                            <div>
+                                <label for="property-type" class="form-label small fw-bold text-uppercase text-secondary mb-2">
+                                    <i class="fa-solid fa-building icon-color me-1"></i> Type
+                                </label>
+                                <select id="property-type" class="form-select form-select-lg fs-6 bg-light" name="type">
+                                    <option value="">All Types</option>
+                                    <option value="apartment">Apartment / Flat</option>
+                                    <option value="villa">Independent House / Villa</option>
+                                    <option value="office">Office Space</option>
+                                    <option value="plot">Land / Plot</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="search-location" class="form-label small fw-bold text-uppercase text-secondary mb-2">
+                                    <i class="fa-solid fa-location-dot icon-color me-1"></i> Location
+                                </label>
+                                <input type="text" id="search-location" class="form-control form-select-lg fs-6 bg-light" placeholder="Enter city, locality, or project..." autocomplete="off">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold text-uppercase py-3 mt-2 rounded-3 shadow-sm custom-search-btn">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i> Search Properties
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties Section -->
+    <section class="featured-properties py-5 bg-light">
+        <div class="container py-4">
+            
+            <!-- Section Header Text -->
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <span class="text-uppercase fw-bold sub_heading tracking-wide small d-block mb-2">Handpicked Options</span>
+                    <h2 class="display-6 fw-bold text-dark mb-3">Favorite Picks For You</h2>
+                    <p class="text-muted mx-auto" style="max-width: 600px;">Explore the most sought-after residential and commercial spaces from premier developers in top localities.</p>
+                </div>
+            </div>
+
+            <!-- Standard Responsive Row Grid (4 Cards in 1 Row on Desktop) -->
+            <div class="row g-4 match-height-row">
+                
+                <!-- Property Card 1 -->
+                <div class="col-xl-3 col-md-6 col-12">
+                    <div class="card property-card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                        <div class="position-relative overflow-hidden card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" class="card-img-top property-img" alt="Luxury Villa">
+                            <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 fs-7 rounded-2">For Sale</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="company-badge text-uppercase fw-bold small"><i class="fa-solid fa-building-shield me-1"></i> Skyline Developers</span>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark mb-1 text-truncate">The Grand Horizon</h5>
+                                <p class="text-muted small mb-3 text-truncate"><i class="fa-solid fa-location-dot sub_heading me-1"></i> Downtown Premium Area</p>
+                            </div>
+                            <div>
+                                <hr class="text-muted opacity-25 my-3">
+                                <div class="row g-0 text-center bg-light rounded-3 py-2">
+                                    <div class="col-6 border-end border-2 border-white">
+                                        <span class="d-block text-secondary small-label">Configuration</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-bed text-primary me-1"></i> 3 BHK</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="d-block text-secondary small-label">Total Area</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-ruler-combined text-primary me-1"></i> 1,850 Sq.Ft</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 p-4 pt-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary fw-bold mb-0 fs-5">$320,000</h4>
+                                <a href="#" class="btn btn-outline-primary btn-sm px-3 rounded-2 fw-semibold view-details-btn">View details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 -->
+                <div class="col-xl-3 col-md-6 col-12">
+                    <div class="card property-card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                        <div class="position-relative overflow-hidden card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" class="card-img-top property-img" alt="Modern Apartment">
+                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3 px-3 py-2 fs-7 rounded-2">For Rent</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="company-badge text-uppercase fw-bold small"><i class="fa-solid fa-building-shield me-1"></i> Pinnacle Group</span>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark mb-1 text-truncate">Serene Meadows Flats</h5>
+                                <p class="text-muted small mb-3 text-truncate"><i class="fa-solid fa-location-dot sub_heading me-1"></i> Green Valley Riverside</p>
+                            </div>
+                            <div>
+                                <hr class="text-muted opacity-25 my-3">
+                                <div class="row g-0 text-center bg-light rounded-3 py-2">
+                                    <div class="col-6 border-end border-2 border-white">
+                                        <span class="d-block text-secondary small-label">Configuration</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-bed text-primary me-1"></i> 2 BHK</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="d-block text-secondary small-label">Total Area</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-ruler-combined text-primary me-1"></i> 1,240 Sq.Ft</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 p-4 pt-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary fw-bold mb-0 fs-5">$2,400 <span class="fs-7 text-muted">/mo</span></h4>
+                                <a href="#" class="btn btn-outline-primary btn-sm px-3 rounded-2 fw-semibold view-details-btn">View details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 -->
+                <div class="col-xl-3 col-md-6 col-12">
+                    <div class="card property-card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                        <div class="position-relative overflow-hidden card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" class="card-img-top property-img" alt="Penthouse">
+                            <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 fs-7 rounded-2">For Sale</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="company-badge text-uppercase fw-bold small"><i class="fa-solid fa-building-shield me-1"></i> Apex Infrastructure</span>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark mb-1 text-truncate">Apex Imperial Heights</h5>
+                                <p class="text-muted small mb-3 text-truncate"><i class="fa-solid fa-location-dot sub_heading me-1"></i> Financial District Heights</p>
+                            </div>
+                            <div>
+                                <hr class="text-muted opacity-25 my-3">
+                                <div class="row g-0 text-center bg-light rounded-3 py-2">
+                                    <div class="col-6 border-end border-2 border-white">
+                                        <span class="d-block text-secondary small-label">Configuration</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-bed text-primary me-1"></i> 4 BHK</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="d-block text-secondary small-label">Total Area</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-ruler-combined text-primary me-1"></i> 3,100 Sq.Ft</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 p-4 pt-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary fw-bold mb-0 fs-5">$675,000</h4>
+                                <a href="#" class="btn btn-outline-primary btn-sm px-3 rounded-2 fw-semibold view-details-btn">View details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 4 -->
+                <div class="col-xl-3 col-md-6 col-12">
+                    <div class="card property-card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                        <div class="position-relative overflow-hidden card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" class="card-img-top property-img" alt="Modern Villa">
+                            <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 fs-7 rounded-2">For Sale</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="company-badge text-uppercase fw-bold small"><i class="fa-solid fa-building-shield me-1"></i> Landmark Homes</span>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark mb-1 text-truncate">Oakridge Luxury Estates</h5>
+                                <p class="text-muted small mb-3 text-truncate"><i class="fa-solid fa-location-dot sub_heading me-1"></i> Beverly Hills Woodlands</p>
+                            </div>
+                            <div>
+                                <hr class="text-muted opacity-25 my-3">
+                                <div class="row g-0 text-center bg-light rounded-3 py-2">
+                                    <div class="col-6 border-end border-2 border-white">
+                                        <span class="d-block text-secondary small-label">Configuration</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-bed text-primary me-1"></i> 5 BHK</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="d-block text-secondary small-label">Total Area</span>
+                                        <strong class="text-dark small-value"><i class="fa-solid fa-ruler-combined text-primary me-1"></i> 4,500 Sq.Ft</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 p-4 pt-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary fw-bold mb-0 fs-5">$1,250,000</h4>
+                                <a href="#" class="btn btn-outline-primary btn-sm px-3 rounded-2 fw-semibold view-details-btn">View details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose us Section -->
+    <section class="why-choose-us py-5 bg-white">
+        <div class="container py-4">
+            
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <span class="text-uppercase fw-bold sub_heading tracking-wide small d-block mb-2">Our Value Proposition</span>
+                    <h2 class="display-6 fw-bold text-dark mb-3">Why Are We the Right Choice for Real Estate?</h2>
+                    <p class="text-muted mx-auto" style="max-width: 600px;">We blend market expertise, technological innovation, and client-first values to deliver an unparalleled property experience.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 match-height-row">
+                
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4 bg-light position-relative overflow-hidden">
+                        <div class="icon-box mb-3 d-flex align-items-center justify-content-center rounded-3">
+                            <i class="fa-solid fa-award fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">Decades of Experience</h5>
+                        <p class="text-muted small mb-0">With over 20 years in the real estate arena, our seasoned professionals guide you through seamless, secure, and highly profitable property transactions.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4 bg-light position-relative overflow-hidden">
+                        <div class="icon-box mb-3 d-flex align-items-center justify-content-center rounded-3">
+                            <i class="fa-solid fa-circle-check fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">100% Verified Properties</h5>
+                        <p class="text-muted small mb-0">Every listing on our platform undergoes strict legal, structural, and financial background verification, ensuring absolute peace of mind for buyers.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4 bg-light position-relative overflow-hidden">
+                        <div class="icon-box mb-3 d-flex align-items-center justify-content-center rounded-3">
+                            <i class="fa-solid fa-handshake fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">Exclusive Developer Ties</h5>
+                        <p class="text-muted small mb-0">We partner directly with tier-1 infrastructure developers, giving you early-bird access to premier launches, luxury projects, and better prices.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4 bg-light position-relative overflow-hidden">
+                        <div class="icon-box mb-3 d-flex align-items-center justify-content-center rounded-3">
+                            <i class="fa-solid fa-scale-balanced fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">Transparent Transactions</h5>
+                        <p class="text-muted small mb-0">No hidden costs, no surprise agent markups. We prioritize honest consulting and absolute transparency across all legal and financial processing steps.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4 bg-light position-relative overflow-hidden">
+                        <div class="icon-box mb-3 d-flex align-items-center justify-content-center rounded-3">
+                            <i class="fa-solid fa-chart-line fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">Data-Driven ROI Insights</h5>
+                        <p class="text-muted small mb-0">Our dedicated analytical team provides projection insights on capital growth, local market trends, and rental yield ratios for smart investments.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4 bg-light position-relative overflow-hidden">
+                        <div class="icon-box mb-3 d-flex align-items-center justify-content-center rounded-3">
+                            <i class="fa-solid fa-file-shield fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">End-to-End Legal Aid</h5>
+                        <p class="text-muted small mb-0">From documentation drafts, title deed checkups, to processing mortgage approvals, our in-house legal team handles everything until handover.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Top City Section -->
+    <section class="top-cities py-5 bg-light">
+        <div class="container py-4">
+            
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <span class="text-uppercase fw-bold sub_heading tracking-wide small d-block mb-2">Prime Localities</span>
+                    <h2 class="display-6 fw-bold text-dark mb-3">Top Cities We Cover</h2>
+                    <p class="text-muted mx-auto" style="max-width: 600px;">Explore premium properties, local market trends, and top investments across our core operational hubs.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-12">
+                    <a href="#kolkata-properties" class="city-card-link text-decoration-none">
+                        <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                            <div class="city-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=500&q=80" class="city-img" alt="Kolkata Landscape">
+                            </div>
+                            <div class="city-overlay"></div>
+                            <div class="city-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h4 class="fw-bold mb-1">Kolkata</h4>
+                                <p class="small mb-0 text-light-50 d-flex align-items-center gap-1">
+                                    <span>Explore Listings</span> <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-12">
+                    <a href="#asansol-properties" class="city-card-link text-decoration-none">
+                        <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                            <div class="city-img-wrapper">
+                                <img src="assets/img/asansol.jpg" class="city-img" alt="Industrial Hub Landscape">
+                            </div>
+                            <div class="city-overlay"></div>
+                            <div class="city-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h4 class="fw-bold mb-1">Asansol</h4>
+                                <p class="small mb-0 text-light-50 d-flex align-items-center gap-1">
+                                    <span>Explore Listings</span> <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-12">
+                    <a href="#siliguri-properties" class="city-card-link text-decoration-none">
+                        <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                            <div class="city-img-wrapper">
+                                <img src="assets/img/siliguri.jpg" class="city-img" alt="Hills Gateway Landscape">
+                            </div>
+                            <div class="city-overlay"></div>
+                            <div class="city-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h4 class="fw-bold mb-1">Siliguri</h4>
+                                <p class="small mb-0 text-light-50 d-flex align-items-center gap-1">
+                                    <span>Explore Listings</span> <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-12">
+                    <a href="#delhi-properties" class="city-card-link text-decoration-none">
+                        <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                            <div class="city-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=80" class="city-img" alt="Delhi Landmark Landscape">
+                            </div>
+                            <div class="city-overlay"></div>
+                            <div class="city-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h4 class="fw-bold mb-1">Delhi</h4>
+                                <p class="small mb-0 text-light-50 d-flex align-items-center gap-1">
+                                    <span>Explore Listings</span> <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Choices Categories Section -->
+    <section class="smart-choices py-5 bg-white">
+        <div class="container py-4">
+            
+            <!-- Section Header Text & Call to Action Button -->
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <h2 class="display-6 fw-normal text-dark mb-3">Smart Choices <span class="sub_heading fw-semibold">All in One Place</span></h2>
+                    <a href="#contact" class="btn contact-btn">Contact Today!</a>
+                </div>
+            </div>
+
+            <!-- 4 Columns Per Row Grid Layout (8 Cards total) -->
+            <div class="row g-4">
+                
+                <!-- Card 1: New Projects -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#new-projects" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="New Projects">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">New Projects</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 2: Ready to Move -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#ready-to-move" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Ready to Move">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Ready to Move</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 3: Budget Friendly -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#budget-friendly" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Budget Friendly">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Budget Friendly</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 4: Commercial Spaces -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#commercial-spaces" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Commercial Spaces">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Commercial Spaces</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 5: Luxury Properties -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#luxury-properties" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Luxury Properties">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Luxury Properties</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 6: Resale Properties -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#resale-properties" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Resale Properties">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Resale Properties</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 7: Under Construction Projects -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#under-construction" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Under Construction Projects">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Under Construction Projects</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 8: Co Living & Rental Ready -->
+                <div class="col-lg-3 col-md-6 col-12">
+                    <a href="#co-living" class="choice-card-link text-decoration-none">
+                        <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
+                            <div class="choice-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80" class="choice-img" alt="Co Living & Rental Ready">
+                            </div>
+                            <div class="choice-overlay"></div>
+                            <div class="choice-content p-4 text-white position-absolute bottom-0 start-0 w-100">
+                                <h5 class="fw-medium mb-0">Co Living & Rental Ready</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Estate Insights / Newsroom Section -->
+    <section class="news-insights py-5 bg-light">
+        <div class="container py-4">
+            
+            <!-- Section Header Text -->
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <h2 class="display-6 fw-normal text-dark mb-2">Stay Updated with <span class="sub_heading fw-semibold">Real Estate Insights</span></h2>
+                    <p class="sub_heading small fw-medium text-uppercase tracking-wider">Easy reads on buying, selling, and everything in between</p>
+                </div>
+            </div>
+
+            <!-- 3 Columns Layout Grid for Articles -->
+            <div class="row g-4 justify-content-center">
+                
+                <!-- Article Card 1 -->
+                <div class="col-lg-4 col-md-6 col-12">
+                    <article class="card insight-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <!-- Image Wrapper -->
+                        <div class="position-relative overflow-hidden insight-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" class="insight-img w-100 h-100" alt="NRI Investment Guide">
+                            
+                            <!-- Floating Ribbon Date Badge -->
+                            <div class="date-badge position-absolute top-0 end-0 m-3 text-center p-2 rounded-3 text-white fw-bold shadow-sm">
+                                <span class="d-block fs-5 lh-1">18</span>
+                                <span class="small-month text-uppercase">May</span>
+                            </div>
+                            
+                            <!-- Mini Circle Profile Avatar -->
+                            <div class="author-avatar-wrapper position-absolute bottom-0 start-0 m-3 rounded-circle border border-2 border-white overflow-hidden bg-white shadow">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Author">
+                            </div>
+                        </div>
+                        
+                        <!-- Card Body -->
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="insight-title fw-bold text-dark mb-3 position-relative">
+                                    <a href="#nri-guide" class="text-decoration-none text-dark dynamic-title-link">How NRIs Can Safely Invest in Indian Real Estate: A Step by Step Guide</a>
+                                </h5>
+                                <p class="text-muted small line-clamp-3 mb-0">Non-Resident Indians (NRIs) have always shown keen interest in investing in Indian real estate market, but navigating the compliance landscape requires...</p>
+                            </div>
+                            <div class="mt-4 pt-2 border-top border-light d-flex justify-content-between align-items-center">
+                                <span class="text-muted small"><i class="fa-regular fa-clock me-1"></i> 4 min read</span>
+                                <a href="#nri-guide" class="sub_heading fw-semibold small text-decoration-none read-more-link">Read Full Article <i class="fa-solid fa-arrow-right ms-1 arrow-icon"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Article Card 2 -->
+                <div class="col-lg-4 col-md-6 col-12">
+                    <article class="card insight-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden insight-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?auto=format&fit=crop&w=600&q=80" class="insight-img w-100 h-100" alt="Home Loans Guide">
+                            
+                            <div class="date-badge position-absolute top-0 end-0 m-3 text-center p-2 rounded-3 text-white fw-bold shadow-sm">
+                                <span class="d-block fs-5 lh-1">18</span>
+                                <span class="small-month text-uppercase">May</span>
+                            </div>
+                            
+                            <div class="author-avatar-wrapper position-absolute bottom-0 start-0 m-3 rounded-circle border border-2 border-white overflow-hidden bg-white shadow">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Author">
+                            </div>
+                        </div>
+                        
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="insight-title fw-bold text-dark mb-3 position-relative">
+                                    <a href="#loan-guide" class="text-decoration-none text-dark dynamic-title-link">Guide to Home Loans in India: Interest Rates, Eligibility & Documents</a>
+                                </h5>
+                                <p class="text-muted small line-clamp-3 mb-0">Buying a home is a major milestone, and for most Indians, it requires securing a stable mortgage package. Understanding the interest parameters...</p>
+                            </div>
+                            <div class="mt-4 pt-2 border-top border-light d-flex justify-content-between align-items-center">
+                                <span class="text-muted small"><i class="fa-regular fa-clock me-1"></i> 6 min read</span>
+                                <a href="#loan-guide" class="sub_heading fw-semibold small text-decoration-none read-more-link">Read Full Article <i class="fa-solid fa-arrow-right ms-1 arrow-icon"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Article Card 3 -->
+                <div class="col-lg-4 col-md-6 col-12">
+                    <article class="card insight-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden insight-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1582408921715-18e7806365c1?auto=format&fit=crop&w=600&q=80" class="insight-img w-100 h-100" alt="Buying Land Legalities">
+                            
+                            <div class="date-badge position-absolute top-0 end-0 m-3 text-center p-2 rounded-3 text-white fw-bold shadow-sm">
+                                <span class="d-block fs-5 lh-1">17</span>
+                                <span class="small-month text-uppercase">May</span>
+                            </div>
+                            
+                            <div class="author-avatar-wrapper position-absolute bottom-0 start-0 m-3 rounded-circle border border-2 border-white overflow-hidden bg-white shadow">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Author">
+                            </div>
+                        </div>
+                        
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="insight-title fw-bold text-dark mb-3 position-relative">
+                                    <a href="#land-checklist" class="text-decoration-none text-dark dynamic-title-link">Legal Checklist Before Buying Land in India: What You Must Verify</a>
+                                </h5>
+                                <p class="text-muted small line-clamp-3 mb-0">Buying land in India is a highly valuable investment portfolio asset, but it comes with critical structural risks that require meticulous legal checking...</p>
+                            </div>
+                            <div class="mt-4 pt-2 border-top border-light d-flex justify-content-between align-items-center">
+                                <span class="text-muted small"><i class="fa-regular fa-clock me-1"></i> 5 min read</span>
+                                <a href="#land-checklist" class="sub_heading fw-semibold small text-decoration-none read-more-link">Read Full Article <i class="fa-solid fa-arrow-right ms-1 arrow-icon"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Profile / Our Mission Section -->
+    <section class="company-mission py-5 bg-white">
+        <div class="container py-4 text-center">
+            
+            <!-- Main Brand Header -->
+            <h2 class="display-6 fw-normal text-dark mb-1">Dreamnest <span class="sub_heading fw-semibold">Realtors</span></h2>
+            <p class="sub_heading small fw-medium mb-5">Homes Made Simple</p>
+
+            <!-- Mission Content Box -->
+            <div class="mission-content-wrapper mx-auto text-start" style="max-width: 900px;">
+                <h5 class="fw-bold text-dark mb-3 text-center">Our Mission</h5>
+                
+                <!-- First Paragraph: Always Visible -->
+                <p class="text-secondary leading-relaxed mb-3">
+                    At <strong>Dreamnest Realtors</strong>, we believe finding a home should feel exciting, not overwhelming. That’s why we’re here to walk with you through every step of the journey. Whether you’re looking for a cozy apartment or a big family home, we take the time to understand what matters to you. We’ll offer honest advice, clear options, and absolutely no pressure. Our team offers helpful, straightforward guidance to make your home-buying experience smooth, easy, and enjoyable.
+                </p>
+
+                <!-- Expandable Text Block Container -->
+                <div class="mission-expandable-container">
+                    <!-- Second Paragraph: Hidden initially, unrolls on click -->
+                    <p class="text-secondary leading-relaxed mb-0 pt-2">
+                        In addition to personalized service, Dreamnest also brings you a wide selection of <strong>first-class properties</strong> across India. From premium apartments in Delhi and Bangalore to spacious homes in Pune, Mumbai, and other major cities, we connect you with the best options in the country—so you can find your perfect place, wherever life takes you.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Centered Dynamic Action Trigger Button -->
+            <div class="text-center mt-4">
+                <button type="button" class="btn btn-primary px-4 py-2 fw-medium shadow-sm rounded-3 id-mission-toggle-btn">Read More</button>
+            </div>
+
+        </div>
+    </section>
+    <!-- Testimonial Section -->
+    <section class="testimonials py-5 bg-light">
+        <div class="container py-4">
+            
+            <!-- Section Header -->
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <h2 class="display-6 fw-normal text-dark mb-1">Happy <span class="sub_heading fw-semibold">Customers</span></h2>
+                    <p class="sub_heading small fw-medium text-uppercase tracking-wider">Words that speak for us</p>
+                </div>
+            </div>
+
+            <!-- Two Columns Testimonial Layout -->
+            <div class="row g-4 justify-content-center">
+                
+                <!-- Customer Card 1 -->
+                <div class="col-lg-6 col-12">
+                    <div class="card testimonial-card border-0 h-100 p-4 shadow-sm rounded-0 bg-white position-relative">
+                        <div class="d-flex align-items-center mb-4 gap-3">
+                            <!-- Profile Image with Quote Icon Badge -->
+                            <div class="avatar-badge-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" class="rounded-circle customer-avatar" alt="Abhinandan Banerjee">
+                                <span class="mini-quote-badge rounded-circle d-flex align-items-center justify-content-center position-absolute bottom-0 end-0">
+                                    <i class="fa-solid fa-quote-left"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6">Abhinandan Banerjee</h5>
+                                <span class="text-muted small">Project Manager</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small italic-text mb-0">
+                            "Professional, reliable, and proactive — that’s how I would describe my experience. From shortlisting properties to price negotiation and documentation, they were with me every step of the way. I finally own a premium flat in Kolkata, and the process was exceptionally smooth."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Customer Card 2 -->
+                <div class="col-lg-6 col-12">
+                    <div class="card testimonial-card border-0 h-100 p-4 shadow-sm rounded-0 bg-white position-relative">
+                        <div class="d-flex align-items-center mb-4 gap-3">
+                            <div class="avatar-badge-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" class="rounded-circle customer-avatar" alt="Dipanjan Purkait">
+                                <span class="mini-quote-badge rounded-circle d-flex align-items-center justify-content-center position-absolute bottom-0 end-0">
+                                    <i class="fa-solid fa-quote-left"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6">Dipanjan Purkait</h5>
+                                <span class="text-muted small">Businessman</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small italic-text mb-0">
+                            "I was skeptical at first, but this team went above and beyond. Not only did they help me buy a well-priced villa in a gated community, but they also took care of the legal checks and registration. Their service didn’t stop at the sale — they even helped set up my utilities post-purchase!"
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Partner / Developers Section -->
+    <section class="partners-carousel-section py-5 bg-white">
+        <div class="container py-3">
+            
+            <!-- Section Header -->
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <h2 class="display-6 fw-normal text-dark mb-1">Leading Developers <span class="sub_heading fw-semibold">Trusted Projects</span></h2>
+                    <p class="sub_heading small fw-medium text-uppercase tracking-wider">Only the most reliable names in real estate make our list</p>
+                </div>
+            </div>
+
+            <!-- Owl Carousel Container Wrapper -->
+            <div class="owl-carousel owl-theme developer-logos-slider">
+                <!-- Logo item 1 -->
+                <div class="partner-logo-item d-flex align-items-center justify-content-center px-3">
+                    <img src="https://i.imgur.com/L7r0xL9.png" alt="PS Group Logo" class="img-fluid logo-gray">
+                </div>
+                <!-- Logo item 2 -->
+                <div class="partner-logo-item d-flex align-items-center justify-content-center px-3">
+                    <img src="https://i.imgur.com/KdfuT3K.png" alt="Pasari Group Logo" class="img-fluid logo-gray">
+                </div>
+                <!-- Logo item 3 -->
+                <div class="partner-logo-item d-flex align-items-center justify-content-center px-3">
+                    <img src="https://i.imgur.com/S8YQG7w.png" alt="Purti Realty Logo" class="img-fluid logo-gray">
+                </div>
+                <!-- Logo item 4 -->
+                <div class="partner-logo-item d-flex align-items-center justify-content-center px-3">
+                    <img src="https://i.imgur.com/39l0Lsk.png" alt="Mani Group Logo" class="img-fluid logo-gray">
+                </div>
+                <!-- Logo item 5 -->
+                <div class="partner-logo-item d-flex align-items-center justify-content-center px-3">
+                    <img src="https://i.imgur.com/Bf1o0QG.png" alt="Shrachi Logo" class="img-fluid logo-gray">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+     PREMIUM REAL ESTATE FOOTER ARCHEOLOGY
+     ========================================== -->
+    <footer class="site-footer-wrapper">
+        
+        <!-- 1. Unique Top Footer: RERA Info Bar -->
+        <div class="top-footer-rera py-4">
+            <div class="container text-center">
+                <div class="rera-badge shadow-sm mx-auto p-3 bg-white border border-light">
+                    <span class="text-uppercase fw-bold text-secondary rera-lbl"><i class="fa-solid fa-scale-balanced sub_heading me-1"></i> Official RERA Registration No:</span>
+                    <p class="fw-bold text-dark my-1 fs-5 tracking-wide">WBRERA/A/NOR/2024/000497</p>
+                    <a href="#" target="_blank" class="rera-link text-decoration-none small text-primary fw-medium">
+                        www.rera.wb.gov.in <i class="fa-solid fa-arrow-up-right-from-square ms-1 fs-8"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Main Footer Layout Container -->
+        <div class="main-footer-body py-5 text-white position-relative">
+            <div class="container py-3">
+                <div class="row g-4 justify-content-between">
+                    
+                    <!-- Column 1: Brand Pitch -->
+                    <div class="col-xl-4 col-lg-5 col-md-12">
+                        <div class="footer-brand-info pe-xl-4">
+                            <div class="img-footer-logo">
+                                <img class="img-fluid" src="assets/img/logo.png" alt="">
+                            </div>
+                            <p class="text-light-50 small leading-relaxed">
+                                Dreamnest Realtors makes buying, selling, or renting top real estate projects in India easy. We're here to take the stress out of your property journey with verified listings, expert guidance, and a smooth, no-hassle experience. Whether you are searching for luxury properties in India or upcoming real estate projects in Kolkata that meet your needs, we will help you.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div class="col-xl-2 col-lg-2 col-md-4 col-6">
+                        <h5 class="footer-heading fw-bold position-relative mb-4 pb-2 text-white">Useful Links</h5>
+                        <ul class="list-unstyled footer-links-list">
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>About Us</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Contact Us</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>FAQ</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>ROI</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Blog</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Locations -->
+                    <div class="col-xl-2 col-lg-2 col-md-4 col-6">
+                        <h5 class="footer-heading fw-bold position-relative mb-4 pb-2 text-white">Popular Locations</h5>
+                        <ul class="list-unstyled footer-links-list">
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Kolkata</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Howrah</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Asansol</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Siliguri</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Delhi</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Contacts & Social Medias -->
+                    <div class="col-xl-3 col-lg-3 col-md-4 col-12">
+                        <h5 class="footer-heading fw-bold position-relative mb-4 pb-2 text-white">Contact Info</h5>
+                        
+                        <div class="d-flex align-items-center mb-3 contact-item-row p-2 rounded-3">
+                            <div class="contact-icon-box rounded-circle d-flex align-items-center justify-content-center me-3">
+                                <i class="fa-solid fa-envelope sub_heading"></i>
+                            </div>
+                            <a href="mailto:connect@dreamnestrealtors.com" class="text-white text-decoration-none small text-truncate">connect@dreamnestrealtors.com</a>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-4 contact-item-row p-2 rounded-3">
+                            <div class="contact-icon-box rounded-circle d-flex align-items-center justify-content-center me-3">
+                                <i class="fa-solid fa-phone sub_heading"></i>
+                            </div>
+                            <a href="tel:+919876543210" class="text-white text-decoration-none small fw-medium">+91 9879868117</a>
+                        </div>
+
+                        <!-- Unique Grid Box Social Media Icons -->
+                        <div class="social-grid-wrapper d-flex flex-wrap gap-2">
+                            <a href="#" class="social-cube d-flex align-items-center justify-content-center text-white" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-cube d-flex align-items-center justify-content-center text-white" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" class="social-cube d-flex align-items-center justify-content-center text-white" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-cube d-flex align-items-center justify-content-center text-white" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#" class="social-cube d-flex align-items-center justify-content-center text-white" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Unique End Footer Strip Layout -->
+        <div class="end-footer-strip py-3 text-white-50 fs-7">
+            <div class="container">
+                <div class="row align-items-center justify-content-between g-2">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2026 <strong>Dreamnest Realtors</strong>. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end d-flex justify-content-center justify-content-md-end gap-3 small">
+                        <a href="#terms" class="text-white-50 text-decoration-none hover-white">Terms & Conditions</a>
+                        <span>|</span>
+                        <a href="#sitemap" class="text-white-50 text-decoration-none hover-white">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1017 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* Base Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+h1, h2, h3, h4, h5, p, a, span {
+    font-family: "Montserrat", sans-serif;
+    margin-bottom: 0 !important;
+}
+:root {
+    --primary-color: #19afd8; /* Deep Elegant Blue */
+    --accent-color: #0c47a9;  /* Luxury Gold Accent */
+    --text-color: #333333;
+    --white: #ffffff;
+    --light-bg: #f8f9fa;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--light-bg);
+}
+
+/* Header Container */
+.site-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+/* Logo Styling */
+.logo a {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    img{
+        height: 50px;
+    }
+}
+
+
+
+/* Desktop Navigation */
+.nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.nav-link:hover, 
+.nav-item.has-dropdown:hover > .nav-link {
+    color: var(--accent-color);
+}
+
+.dropdown-icon {
+    font-size: 11px;
+    transition: var(--transition);
+}
+
+/* Contact Button Custom Styling */
+.contact-btn {
+    background-color: var(--primary-color) !important;
+    color: var(--white) !important;
+    padding: 10px 20px !important;
+    border-radius: 4px !important;
+    transition: .5s !important;
+
+}
+
+.contact-btn:hover {
+    background-color: var(--accent-color) !important;
+    transition: .5s !important;
+}
+
+/* Dropdown Menu (Desktop) */
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--white);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    min-width: 220px;
+    list-style: none;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+    padding: 10px 0;
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.submenu li a:hover {
+    background-color: #f0f4f8;
+    color: var(--primary-color);
+    padding-left: 25px;
+}
+
+/* Show Submenu on Hover (Desktop Only) */
+@media (min-width: 992px) {
+    .nav-item.has-dropdown:hover .submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Toggle Button */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Responsive Media Queries (Mobile & Tablets) */
+@media (max-width: 991px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        border-top: 1px solid #eee;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-menu.active {
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 0;
+        width: 100%;
+    }
+
+    .nav-item {
+        width: 100%;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .nav-link {
+        padding: 15px 0;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    /* Submenu Behavior for Mobile */
+    .submenu {
+        position: static;
+        box-shadow: none;
+        background-color: #fafafa;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none; /* Controlled via JS toggle */
+        padding: 0;
+    }
+
+    .submenu.open {
+        display: block;
+    }
+
+    .submenu li a {
+        padding: 12px 25px;
+    }
+
+    .contact-btn {
+        margin-top: 15px;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    /* Rotate arrow when sub-menu open */
+    .nav-item.has-dropdown.active-drop .dropdown-icon {
+        transform: rotate(180deg);
+    }
+}
+
+/* ==========================================
+   Hero Banner & Slideshow Layout
+   ========================================== */
+
+.hero-banner {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 80px 0;
+}
+
+/* Slideshow Wrapper Base */
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Individual Slide Logic */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out; /* Smooth crossfade */
+}
+
+/* Active Slide Transition Trigger */
+.slide.active {
+    opacity: 1;
+}
+
+/* Stable Dark Dimming Overlay Layer */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 32, 67, 0.85) 0%, rgba(10, 25, 47, 0.65) 100%);
+    z-index: 1;
+}
+
+/* Stable Container over background elements */
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Match theme styling with previous colors */
+.custom-search-btn {
+    background-color: var(--primary-color) !important; /* Deep Elegant Blue */
+    border: none !important;
+    transition: all 0.3s ease;
+    transition: .5s !important;
+}
+
+.custom-search-btn:hover {
+    background-color: var(--accent-color) !important; /* Luxury Gold Accent */
+    transform: translateY(-1px);
+    transition: .5s !important;
+}
+
+/* Form input focus state branding override */
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(26, 54, 93, 0.25);
+    background-color: #ffffff;
+}
+.icon-color{
+    color: var(--accent-color);
+}
+.nav-list{
+    margin-bottom: 0 !important;
+}
+/* ==========================================
+   Featured Properties Section (4 in a Row)
+   ========================================== */
+
+.tracking-wide {
+    letter-spacing: 1.5px;
+}
+
+/* Force elements inside the card layout to stretch equally */
+.match-height-row .col-xl-3 {
+    display: flex;
+}
+
+.property-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Enforce uniform image dimensions across cards */
+.card-img-wrapper {
+    height: 190px; /* Precise image frame height */
+    width: 100%;
+}
+
+.card-img-wrapper .property-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover; /* Crops image uniformly without losing aspect ratio */
+    transition: transform 0.5s ease;
+}
+
+/* Hover Zoom & Lift Animations */
+.property-card:hover .property-img {
+    transform: scale(1.05);
+}
+
+.property-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(26, 54, 93, 0.08) !important;
+}
+
+/* Company Label Custom Badges */
+.company-badge {
+    background-color: rgba(194, 155, 56, 0.12);
+    color: #92711d;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+/* Inner specifications area layout tuning */
+.small-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.small-value {
+    font-size: 13px;
+}
+
+/* Brand Color Palette Mapping */
+.property-card .text-primary {
+    color: #1a365d !important;
+}
+
+.view-details-btn {
+    color: #1a365d !important;
+    border-color: #1a365d !important;
+}
+
+.view-details-btn:hover {
+    background-color: #1a365d !important;
+    color: #ffffff !important;
+}
+.sub_heading{
+    color: var(--primary-color);
+}
+
+/* ==========================================
+   Why Choose Us Section Styling & Hover
+   ========================================== */
+
+.tracking-wide {
+    letter-spacing: 1.5px;
+}
+
+/* Feature Base Card Structuring */
+.feature-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 16px !important;
+    background-color: #f8fafc !important; /* Soft premium off-white tint */
+    z-index: 1;
+}
+
+/* Iconic Container Formatting Box */
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(26, 54, 93, 0.06); /* Semi-transparent Brand Blue */
+    transition: all 0.4s ease;
+}
+
+.icon-box i {
+    color: #1a365d !important; /* Theme Blue Primary */
+    transition: all 0.4s ease;
+}
+
+/* Custom Slide-In Top Accent Line on Hover */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--accent-color); /* Gold Accent Border */
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2;
+}
+
+/* Comprehensive Interaction Animations */
+.feature-card:hover {
+    transform: translateY(-8px);
+    background-color: #ffffff !important; /* Flips white to emphasize shadow depth */
+    box-shadow: 0 20px 40px rgba(26, 54, 93, 0.08) !important;
+}
+
+/* Trigger slide line on hover */
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Change icon box color background & icon color simultaneously on hover */
+.feature-card:hover .icon-box {
+    background-color: #1a365d;
+}
+
+.feature-card:hover .icon-box i {
+    color: #ffffff !important;
+    transform: scale(1.1);
+}
+
+/* Responsive Overrides ensuring height match stretching */
+.match-height-row .col-lg-4 {
+    display: flex;
+}
+
+/* ==========================================
+   Top Cities Section Styling & Animations
+   ========================================== */
+
+.tracking-wide {
+    letter-spacing: 1.5px;
+}
+
+/* Master Anchor Wrapper Constraint */
+.city-card-link {
+    display: block;
+    outline: none;
+}
+
+/* Individual Card Sizing Bounds */
+.city-card {
+    height: 380px; /* Uniform structural block height */
+    z-index: 1;
+}
+
+/* Image Control and Scale Adjustments */
+.city-img-wrapper {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+
+.city-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures clean dimensions without distortion */
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Multi-layer Dark Gradient Film for Text Clarity */
+.city-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(15, 32, 67, 0.9) 0%, rgba(15, 32, 67, 0.3) 50%, rgba(0, 0, 0, 0) 100%);
+    z-index: 2;
+    transition: background-color 0.4s ease;
+}
+
+/* Text Element Content Priority Sorting */
+.city-content {
+    z-index: 3;
+}
+
+.city-content h4 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+/* Interactive Action Text Icon */
+.arrow-icon {
+    font-size: 13px;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================
+   Comprehensive Trigger States (Hover Actions)
+   ========================================== */
+
+/* 1. Zoom picture layout scale inwards smoothly */
+.city-card-link:hover .city-img {
+    transform: scale(1.08);
+}
+
+/* 2. Deepen the tint backdrop on highlight focus */
+.city-card-link:hover .city-overlay {
+    background-gradient: linear-gradient(to top, rgba(26, 54, 93, 0.95) 0%, rgba(26, 54, 93, 0.4) 60%);
+}
+
+/* 3. Shift core brand colors onto header tags */
+.city-card-link:hover .city-content h4 {
+    color: var(--primary-color); /* Gold Highlight Accent color */
+}
+
+/* 4. Slide inline descriptive navigation arrows to the right side */
+.city-card-link:hover .arrow-icon {
+    transform: translateX(6px);
+}
+.city-card-link:hover .city-content h4 {
+    color: var(--primary-color) !important;
+}
+
+/* ==========================================
+   Smart Choices Section Styling & Effects
+   ========================================== */
+
+/* Top Action Button Styling from the Image */
+.contact-today-btn {
+    background-color: var(--primary-color); /* Vibrant Pink/Red color matching screenshot */
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.contact-today-btn:hover {
+    background-color: #e01644;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 33, 86, 0.3);
+}
+
+/* Base Link Wrapper */
+.choice-card-link {
+    display: block;
+    transition: 0.5s;
+}
+
+/* Card Body Dimensions & Border-Radius matching your picture */
+.choice-card {
+    height: 220px; /* Perfectly balanced horizontal card height */
+    border-radius: 12px !important; 
+    z-index: 1;
+    background-color: #000; /* Deep baseline layer for overlay contrast */
+}
+
+.choice-img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.choice-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Linear Dimming Film Layer */
+.choice-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle blue-gray tint layer matching the look in screenshot */
+    background: linear-gradient(to top, rgba(15, 32, 67, 0.85) 0%, rgba(15, 32, 67, 0.4) 60%, rgba(15, 32, 67, 0.2) 100%);
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+/* Content Text layer positioning priority */
+.choice-content {
+    z-index: 3;
+    transform: translateY(0);
+    transition: transform 0.4s ease;
+}
+
+.choice-content h5 {
+    font-size: 18px;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: color 0.3s ease;
+}
+
+/* ==========================================
+   Hover Animation Interactivity
+   ========================================== */
+
+/* 1. Smoothly enlarge the layout image slightly inward */
+.choice-card-link:hover .choice-img {
+    transform: scale(1.06);
+}
+
+/* 2. Deepen dark tint overlay color on activation */
+.choice-card-link:hover .choice-overlay {
+    background: linear-gradient(to top, var(--primary-color) 0%, rgba(15, 32, 67, 0.5) 100%); 
+    transition: 0.5s;
+    /* Changes tint blend down to pink-red highlight on hover */
+}
+
+/* 3. Text interaction response effect */
+.choice-card-link:hover .choice-content h5 {
+    font-weight: 600;
+}
+
+/* 4. Tiny bounce upward lift on active card wrapper */
+.choice-card-link:hover .choice-card {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ==========================================
+   Insights & Newsroom Section Styling
+   ========================================== */
+
+/* Subtitle matching text tracking in screenshot */
+.tracking-wider {
+    letter-spacing: 0.8px;
+    font-size: 13px;
+}
+
+/* Base Card Configurations */
+.insight-card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    border-radius: 16px !important;
+}
+
+/* Image Wrapper and Aspect Dimensions */
+.insight-img-wrapper {
+    height: 220px;
+    width: 100%;
+}
+
+.insight-img {
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ribbon Date Badge custom design styling from photo */
+.date-badge {
+    background-color: var(--primary-color); /* Exact Pink-Red from your screenshot */
+    width: 50px;
+    height: 55px;
+    z-index: 4;
+    transition: transform 0.3s ease;
+}
+
+.small-month {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Profile Avatar Wrapper dimensions */
+.author-avatar-wrapper {
+    width: 45px;
+    height: 45px;
+    z-index: 4;
+}
+
+.author-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Title links structure and text bounding clamps */
+.dynamic-title-link {
+    transition: color 0.3s ease;
+    display: inline;
+}
+
+/* Enforces a clean 2-line limit for post titles, followed by trailing dots if exceeded */
+.insight-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+    font-size: 17px;
+}
+
+/* Text clamp for short excerpt strings description */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.read-more-link .arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+/* ==========================================
+   Advanced Interaction Overrides (Hover states)
+   ========================================== */
+
+/* 1. Lift Card and spawn dynamic drop shadow layers */
+.insight-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(15, 32, 67, 0.12) !important;
+}
+
+/* 2. Slow micro-zoom property image scale */
+.insight-card:hover .insight-img {
+    transform: scale(1.06);
+}
+
+/* 3. Turn the title text onto color focus states */
+.insight-card:hover .dynamic-title-link {
+    color: var(--primary-color) !important;
+}
+
+/* 4. Pop up the floating date badge slightly */
+.insight-card:hover .date-badge {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* 5. Nudge inline read more navigation arrow elements rightwards */
+.insight-card:hover .read-more-link .arrow-icon {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   Company Profile / Mission Section Styles
+   ========================================== */
+
+.leading-relaxed {
+    line-height: 1.65;
+    font-size: 15px;
+}
+
+/* Hidden container setup */
+.mission-expandable-container {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+}
+
+/* Expanded state class handled via JS toggles */
+.mission-expandable-container.is-expanded {
+    max-height: 300px; /* Safe upper limit allowance for unrolling paragraph text */
+    opacity: 1;
+}
+
+/* Styling alignment for the screenshot's Blue Button */
+.id-mission-toggle-btn {
+    background-color: #0d6efd !important; /* Premium Blue matching your image */
+    border: none !important;
+    min-width: 130px;
+    transition: all 0.2s ease-in-out;
+}
+
+.id-mission-toggle-btn:hover {
+    background-color: #0b5ed7 !important;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   Testimonial & Partner Carousel Styles
+   ========================================== */
+
+/* Left Red Accent Line on Cards from screenshot */
+.testimonial-card {
+    border-left: 5px solid var(--primary-color) !important; /* Bold vertical line element */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+/* Avatar Image Dimensions */
+.customer-avatar {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+}
+
+/* Pink Floating Quote Circle Overlay */
+.mini-quote-badge {
+    width: 26px;
+    height: 26px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 10px;
+    transform: translate(5px, 5px);
+}
+
+.italic-text {
+    line-height: 1.6;
+    font-style: normal;
+}
+
+/* Partner Logo Framework Tuning */
+.partner-logo-item {
+    height: 100px;
+}
+
+/* Keeps all logo items clean, uniform, and grey until hovered */
+.logo-gray {
+    max-height: 70px;
+    width: auto !important; /* Prevents Owl Carousel from forcing full stretching widths */
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.partner-logo-item:hover .logo-gray {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Custom adjustments override for Owl Dot styling navigation icons */
+.owl-theme .owl-dots .owl-dot span {
+    background: #cbd5e1;
+}
+.owl-theme .owl-dots .owl-dot.active span {
+    background: var(--primary-color) !important;
+}
+
+/* ==========================================
+   PREMIUM ARCHEOLOGY REAL ESTATE FOOTER
+   ========================================== */
+
+.leading-relaxed {
+    line-height: 1.65;
+}
+
+.fs-7 { font-size: 14px; }
+.fs-8 { font-size: 11px; }
+
+/* 1. Top Footer RERA Container Card Styling */
+.top-footer-rera {
+    background-color: #f1f5f9; /* Modern sleek light-gray separation */
+}
+
+.rera-badge {
+    max-width: 550px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.rera-lbl {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.rera-link {
+    transition: color 0.2s ease;
+}
+.rera-link:hover {
+    color: var(--primary-color) !important; /* Gold hover */
+}
+
+/* 2. Main Footer Body - Deep Blue Gradient Theme */
+.main-footer-body {
+    background: linear-gradient(135deg, #091a36 0%, #050e21 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Heading Accents Line Effect */
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    height: 3px;
+    background-color: var(--primary-color); /* Luxury Gold underline */
+    border-radius: 2px;
+}
+
+/* Link Lists Animation Updates */
+.footer-links-list li {
+    margin-bottom: 12px;
+}
+
+.footer-links-list li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Remove chevron shift and replace with smooth glow slide */
+.footer-links-list li a i {
+    font-size: 10px;
+    opacity: 0;
+    margin-left: -10px;
+    transition: all 0.3s ease;
+}
+
+.footer-links-list li a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+.footer-links-list li a:hover i {
+    opacity: 1;
+    margin-left: 0;
+    color: var(--primary-color);
+}
+
+/* Glassmorphic Contact Row Blocks */
+.contact-item-row {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.3s ease;
+}
+
+.contact-item-row:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(194, 155, 56, 0.3);
+}
+
+.contact-icon-box {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(194, 155, 56, 0.1);
+    flex-shrink: 0;
+}
+
+/* Modern Social Cube Grid Links */
+.social-cube {
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-cube:hover {
+    background-color: var(--primary-color); /* Gold shift on hover */
+    color: #050e21 !important;
+    transform: translateY(-4px) rotate(8deg);
+    box-shadow: 0 8px 15px rgba(194, 155, 56, 0.2);
+    border-color: var(--primary-color);
+}
+
+/* 3. End Bottom Footer Strip Layout */
+.end-footer-strip {
+    background-color: #030814; /* Deep dark black accent strip layer */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hover-white {
+    transition: color 0.2s ease;
+}
+.hover-white:hover {
+    color: #ffffff !important;
+}
+.img-footer-logo{
+    height: 100px;
+    width: 100%;
+    img{
+        height: 80px !important;
+    }
+}
