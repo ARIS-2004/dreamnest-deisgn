@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Estate Header</title>
+    <title>DreamNest</title>
+    <link rel="shortcut icon" href="assets/img/favicon.png">
     <link rel="stylesheet" href="assets/css/style.css">
     <!-- Font Awesome for Arrows & Mobile Menu Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,6 +14,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 </head>
 <body>
+
+
+    <!-- New Top Utility Header -->
+    <div class="utility-header" id="utilityHeader">
+        <div class="utility-container">
+            <!-- Left Side: Contact Number -->
+            <div class="utility-left">
+                <a href="tel:+919879868117" class="utility-link">
+                    <i class="fa-solid fa-phone text-warning me-1"></i> +91 9879868117
+                </a>
+            </div>
+            
+            <!-- Right Side: Wishlist & Authentication -->
+            <div class="utility-right">
+                <!-- Wishlist Link with dynamic counter badge -->
+                <a href="#wishlist" class="utility-link me-3">
+                    <i class="fa-solid fa-heart text-danger me-1"></i> Wishlist 
+                    <span class="badge bg-secondary ms-1 rounded-pill px-2">0</span>
+                </a>
+                
+                <!-- Auth Buttons (Toggle visibility status via JS as needed) -->
+                <div class="auth-wrapper d-inline-flex gap-2">
+                    <a href="#login" class="utility-link auth-btn btn-login"><i class="fa-solid fa-right-to-bracket me-1"></i> Login</a>
+                    <a href="#logout" class="utility-link auth-btn btn-logout d-none"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <header class="site-header">
         <div class="header-container">
@@ -90,12 +119,19 @@
         <div class="hero-container container">
             <div class="row w-100 justify-content-center align-items-center">
                 
-                <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0 text-white hero-content">
-                    <h1 class="display-4 fw-bold mb-3">Find Your Dream Home & Smart Investments</h1>
+                <div class="col-lg-8 col-md-8 text-center text-lg-start mb-4 mb-lg-0 text-white hero-content">
+                    <div class="hero-eyebrow"><i class="fa-solid fa-star-of-life"></i> FIND. INVEST. LIVE.</div>
+                    <h1 class="display-5 fw-bold mb-3">Find Your Dream Home & Smart Investments</h1>
                     <p class="lead text-light-50">Discover premier residential spaces, commercial projects, and high-ROI opportunities.</p>
+                    <div class="hero-trust-badges hero-inline-stats">
+                        <div class="trust-badge"><i class="fa-solid fa-house"></i><span><b>10+</b><small>Years of Excellence</small></span></div>
+                        <div class="trust-badge"><i class="fa-solid fa-users"></i><span><b>20K+</b><small>Happy Families</small></span></div>
+                        <div class="trust-badge"><i class="fa-solid fa-location-dot"></i><span><b>50+</b><small>Prime Locations</small></span></div>
+                        <div class="trust-badge"><i class="fa-solid fa-award"></i><span><b>100%</b><small>Commitment</small></span></div>
+                    </div>
                 </div>
 
-                <div class="col-lg-5 col-md-8">
+                <div class="col-lg-4 col-md-4">
                     <div class="card search-widget border-0 shadow-lg p-4 bg-white text-dark rounded-4">
                         <form onsubmit="event.preventDefault();" class="d-flex flex-column gap-3">
                             
@@ -132,7 +168,7 @@
     </section>
 
     <!-- Featured Properties Section -->
-    <section class="featured-properties py-5 bg-light">
+    <section class="featured-properties py-5 bg-color-dark">
         <div class="container py-4">
             
             <!-- Section Header Text -->
@@ -382,7 +418,7 @@
     </section>
 
     <!-- Top City Section -->
-    <section class="top-cities py-5 bg-light">
+    <section class="top-cities py-5 bg-color-dark">
         <div class="container py-4">
             
             <div class="row mb-5 text-center">
@@ -395,7 +431,7 @@
 
             <div class="row g-4">
                 
-                <div class="col-md-6 col-12">
+                <div class="col-md-3 col-6">
                     <a href="#kolkata-properties" class="city-card-link text-decoration-none">
                         <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
                             <div class="city-img-wrapper">
@@ -412,7 +448,7 @@
                     </a>
                 </div>
 
-                <div class="col-md-6 col-12">
+                <div class="col-md-3 col-6">
                     <a href="#asansol-properties" class="city-card-link text-decoration-none">
                         <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
                             <div class="city-img-wrapper">
@@ -429,7 +465,7 @@
                     </a>
                 </div>
 
-                <div class="col-md-6 col-12">
+                <div class="col-md-3 col-6">
                     <a href="#siliguri-properties" class="city-card-link text-decoration-none">
                         <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
                             <div class="city-img-wrapper">
@@ -446,7 +482,7 @@
                     </a>
                 </div>
 
-                <div class="col-md-6 col-12">
+                <div class="col-md-3 col-6">
                     <a href="#delhi-properties" class="city-card-link text-decoration-none">
                         <div class="card city-card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
                             <div class="city-img-wrapper">
@@ -483,7 +519,7 @@
             <div class="row g-4">
                 
                 <!-- Card 1: New Projects -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#new-projects" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -498,7 +534,7 @@
                 </div>
 
                 <!-- Card 2: Ready to Move -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#ready-to-move" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -513,7 +549,7 @@
                 </div>
 
                 <!-- Card 3: Budget Friendly -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#budget-friendly" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -528,7 +564,7 @@
                 </div>
 
                 <!-- Card 4: Commercial Spaces -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#commercial-spaces" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -543,7 +579,7 @@
                 </div>
 
                 <!-- Card 5: Luxury Properties -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#luxury-properties" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -558,7 +594,7 @@
                 </div>
 
                 <!-- Card 6: Resale Properties -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#resale-properties" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -573,7 +609,7 @@
                 </div>
 
                 <!-- Card 7: Under Construction Projects -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#under-construction" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -588,7 +624,7 @@
                 </div>
 
                 <!-- Card 8: Co Living & Rental Ready -->
-                <div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-6">
                     <a href="#co-living" class="choice-card-link text-decoration-none">
                         <div class="card choice-card border-0 rounded-4 overflow-hidden position-relative shadow-sm">
                             <div class="choice-img-wrapper">
@@ -607,7 +643,7 @@
     </section>
 
     <!-- Real Estate Insights / Newsroom Section -->
-    <section class="news-insights py-5 bg-light">
+    <section class="news-insights py-5 bg-color-dark">
         <div class="container py-4">
             
             <!-- Section Header Text -->
@@ -756,7 +792,7 @@
         </div>
     </section>
     <!-- Testimonial Section -->
-    <section class="testimonials py-5 bg-light">
+    <section class="testimonials py-5 bg-color-dark">
         <div class="container py-4">
             
             <!-- Section Header -->
@@ -965,6 +1001,21 @@
             </div>
         </div>
     </footer>
+    
+    <!-- ==========================================
+     FIXED FLOATING ACTION TRIGGERS
+     ========================================== -->
+
+    <!-- Floating WhatsApp Action Trigger (Bottom-Left) -->
+    <a href="https://wa.me/919879868117" class="fixed-whatsapp-trigger shadow-lg" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="pulse-ring"></span>
+    </a>
+
+    <!-- Floating Enquire Now Action Trigger (Bottom-Right) -->
+    <button type="button" class="btn fixed-enquire-trigger shadow-lg" data-bs-toggle="modal" data-bs-target="#enquiryModal" aria-label="Open Enquiry Form">
+        <i class="fa-solid fa-envelope me-2"></i> <span>Enquire Now</span>
+    </button>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>

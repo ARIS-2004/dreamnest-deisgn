@@ -18,12 +18,94 @@ h1, h2, h3, h4, h5, p, a, span {
     --light-bg: #f8f9fa;
     --transition: all 0.3s ease;
 }
+.bg-color-dark{
+    background-color: #92e7ff80 !important;
+}
 
 body {
     background-color: var(--light-bg);
 }
 
 /* Header Container */
+/* ==========================================
+   Top Utility Header & Auto-Hide Scroll Layout
+   ========================================== */
+
+/* Utility Header Base Properties */
+.utility-header {
+    background-color: #0f2043; /* Deep Blue theme syncing color */
+    height: 40px;
+    width: 100%;
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 1001; /* Must sit higher than the main header layer */
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.utility-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.utility-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.utility-link:hover {
+    color: #ffffff;
+}
+
+/* Existing Main Header Structural Adjustments */
+.site-header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: fixed; /* Changed from sticky to fixed to handle alignment shifts */
+    width: 100%;
+    height: 70px; /* Locked explicit layout height for tracking calculation shifts */
+    top: 40px; /* Sits precisely below the utility header initially */
+    left: 0;
+    z-index: 1000;
+    transition: top 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
+/* Active classes triggered via JS scroll states */
+.headers-hidden {
+    transform: translateY(-40px); /* Slides the utility bar completely out of sight */
+}
+
+.site-header.shift-up {
+    top: 0; /* Shifts the main nav bar seamlessly to the absolute top of the viewport */
+}
+
+/* Authentication Layout helpers */
+.auth-btn {
+    opacity: 0.85;
+}
+.auth-btn:hover {
+    opacity: 1;
+}
+
+/* Responsive fixes */
+@media (max-width: 576px) {
+    .utility-link span {
+        display: none; /* Trims text strings inside wishlist counters on small phones */
+    }
+}
+
 .site-header {
     background-color: var(--white);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
@@ -254,6 +336,95 @@ body {
     z-index: 0;
 }
 
+.hero-eyebrow {
+    color: #fff !important;
+    background: #217aff7f !important;
+    border-color: rgba(33, 92, 255, 0.7) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px -6px rgba(33, 151, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    font-weight: 800 !important;
+    letter-spacing: 5px !important;
+}
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #8afffb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4.5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    padding: 7px 16px 7px 13px;
+    background: rgba(255, 33, 79, 0.10);
+    border: 1px solid #217aff7f;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px -8px rgba(33, 214, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-trust-badges.hero-inline-stats {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    margin-top: 22px !important;
+    padding-left: 0 !important;
+    margin: 0 0 22px;
+}
+.trust-badge {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    color: #fff !important;
+}
+.trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 9px 16px 9px 11px;
+    color: #fff;
+    box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.trust-badge:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(33, 174, 255, 0.45);
+    box-shadow: 0 14px 34px -10px rgba(33, 199, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.trust-badge span {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.1;
+    text-align: left;
+}
+.trust-badge b {
+    font-family: "Jost", sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+.trust-badge small {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
 /* Individual Slide Logic */
 .slide {
     position: absolute;
@@ -1013,5 +1184,120 @@ body {
     width: 100%;
     img{
         height: 80px !important;
+    }
+}
+
+/* ==========================================
+   FIXED POSITION FLOATING COMPONENT STYLES
+   ========================================== */
+
+/* 1. WhatsApp Floating Icon (Bottom-Left) */
+.fixed-whatsapp-trigger {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366; /* Official WhatsApp Green */
+    color: #ffffff !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    text-decoration: none;
+    z-index: 9999; /* Higher index layer ensures it floats cleanly over footer layouts */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fixed-whatsapp-trigger:hover {
+    transform: scale(1.1);
+    background-color: #20ba5a;
+}
+
+/* Subtle Glowing Wave Circle Effect behind WhatsApp Icon */
+.fixed-whatsapp-trigger .pulse-ring {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #25d366;
+    border-radius: 50%;
+    left: 0;
+    top: 0;
+    animation: whatsappPulse 2s infinite ease-out;
+    z-index: -1;
+}
+
+@keyframes whatsappPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* 2. Enquire Now Floating Button (Bottom-Right) */
+.fixed-enquire-trigger {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--primary-color) !important; /* Crimson Pink/Red from previous sections */
+    color: #ffffff !important;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 30px !important; /* Rounded Capsule Pill Shape */
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fixed-enquire-trigger:hover {
+    background-color: var(--accent-color) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(33, 196, 255, 0.35) !important;
+}
+
+/* ==========================================
+   Mobile-Specific Floating Button Updates
+   ========================================== */
+@media (max-width: 576px) {
+    /* 1. Hide the "Enquire Now" text string on mobile */
+    .fixed-enquire-trigger span {
+        display: none;
+    }
+
+    /* 2. Convert the button into a perfect circle */
+    .fixed-enquire-trigger {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;  /* Equal width and height to force a circle layout */
+        height: 50px;
+        padding: 0 !important; /* Remove text padding */
+        border-radius: 50% !important; /* Force a complete round circle shape */
+    }
+
+    /* 3. Center the envelope icon perfectly inside the circle and fix its margin */
+    .fixed-enquire-trigger i {
+        margin-right: 0 !important; /* Strips the right margin used when text was visible */
+        font-size: 20px; /* Slightly enlarges the icon for better touch targets */
+    }
+    
+    /* 4. Keeps the WhatsApp trigger clean and matching in size */
+    .fixed-whatsapp-trigger {
+        bottom: 20px;
+        left: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
     }
 }
